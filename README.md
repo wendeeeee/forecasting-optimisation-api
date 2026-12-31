@@ -4,6 +4,8 @@ A FastAPI service that forecasts retail demand and recommends inventory orders. 
 
 The service uses a Negative Binomial distribution to estimate demand uncertainty. It supports Newsvendor and Mixed-Integer Linear Programming (MILP) for inventory optimization.
 
+### Demo : [Live endpoint](https://forecasting-optimisation-api.onrender.com/docs)
+
 ## Features
 
 - Weekly demand forecasts for up to 12 weeks.

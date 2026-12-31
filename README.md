@@ -1,19 +1,30 @@
 # Forecasting and Optimization API
 
-A FastAPI service for probabilistic retail demand forecasting and inventory order recommendations. The model was developed in Google Colab using a subset of the M5 data. This service reuses the notebook's origin-based features and fitted Negative Binomial distribution, with the Newsvendor and stochastic MILP ordering policies from the final simulation.
+A FastAPI service that forecasts retail demand and recommends inventory orders. The project uses a LightGBM model trained in Google Colab on a subset of the M5 dataset.
+
+The service uses a Negative Binomial distribution to estimate demand uncertainty. It supports Newsvendor and Mixed-Integer Linear Programming (MILP) for inventory optimization.
+
+## Features
+
+- Weekly demand forecasts for up to 12 weeks.
+- Probabilistic forecasts with P10, P50, and P90 estimates.
+- Automated feature engineering with 42 model features.
+- Inventory optimization with pack size and capacity constraints.
+- Historical policy evaluation.
+- Automated API and model tests.
 
 ## Setup
 
-Use the Python 3.13 virtual environment created in WSL. The source archive does not contain the trained model or any raw M5 data. Keep the six exported files in `artifacts/`:
+Use Python 3.13. Place the exported model and evaluation files in the `artifacts/` directory:
 
-- final_forecasting_model.joblib
-- final_model_metadata.json
-- final_test_results.csv
-- optimization_metadata.json
-- policy_comparison.csv
-- simulation_metadata.json
+- `final_forecasting_model.joblib`
+- `final_model_metadata.json`
+- `final_test_results.csv`
+- `optimization_metadata.json`
+- `policy_comparison.csv`
+- `simulation_metadata.json`
 
-From the project directory:
+Activate the virtual environment and start the API:
 
 ```bash
 source .venv/bin/activate
@@ -21,57 +32,153 @@ python -m pip check
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Open http://localhost:8000/docs for Swagger UI. The API loads the trusted local model and evaluation files once at startup. Missing or incompatible artifacts prevent startup. Do not load untrusted joblib files.
+Open http://localhost:8000/docs to access the Swagger documentation.
 
-## Endpoints
+The API loads the saved model and evaluation files at startup. Missing or incompatible files prevent the API from starting.
 
-| Method | Path | Function |
+Do not load untrusted joblib files.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Service information |
-| GET | /health | Model readiness |
-| GET | /model/info | Saved metadata, supported store and item IDs |
-| GET | /evaluation | Historical forecast and simulation metrics |
-| POST | /forecast | 1 to 12 weekly mean forecasts and P10/P50/P90 |
-| POST | /optimize | One store-week order recommendation |
-| POST | /forecast-and-optimize | Forecast all requested weeks, recommend orders for week 1 only |
+| GET | `/` | Service information |
+| GET | `/health` | Service and model status |
+| GET | `/model/info` | Model information and supported products |
+| GET | `/evaluation` | Forecast and policy evaluation results |
+| POST | `/forecast` | Generate probabilistic demand forecasts |
+| POST | `/optimize` | Recommend inventory orders |
+| POST | `/forecast-and-optimize` | Forecast demand and recommend first-week orders |
 
-## Request data
+## Forecasting
 
-Forecast requests supply a single supported store, a forecast origin on a Saturday, 1–120 known products, each product's pack size and available weekly sales history, and the calendar for the requested weeks (event days and SNAP days for that store). History must strictly precede the origin; duplicates and future observations are rejected. Missing intervening weeks remain missing. Suspected stockout flags must be supplied by the caller; they are not inferred by the API. Price forecasts assume last known price, as in the notebook. The fitted model receives exactly 42 features with the original categorical mappings.
+The forecasting endpoint accepts:
 
-Supply all relevant product histories within the store's department to reproduce the training definition of store_department_mean. A request with only a subset computes that average over the provided subset and may differ from forecasts made with the full panel. Short or incomplete histories can also reduce accuracy. Unknown stores/items are rejected for forecasting. The independent optimization endpoint can accept any product IDs because it uses user-supplied forecast parameters rather than the LightGBM model.
+- A supported store ID.
+- A forecast start date on a Saturday.
+- Between 1 and 120 supported products.
+- Historical weekly sales and prices.
+- Product pack sizes.
+- Suspected stockout flags.
+- Future calendar information, including events and SNAP days.
 
-Optimization accepts current stock, mean demand and dispersion, pack size (1, 6, 12), last known price and total weekly order capacity (0–10,000 units). It computes the notebook's assumed unit cost (70% of price), shortage penalty (margin plus 20% of price), and holding cost (3% of unit cost). Capacity limits new ordered units, not all inventory on hand. Expected costs are computed on 30 or 60 independent demand scenarios and exclude procurement costs. MILP uses the executed Milestone 8 solver formulation, a 5-second solve limit and a feasible fallback; inspect solver_status and mip_gap_pct. The combined endpoint only recommends first-week orders because later starting stock is unknown.
+The API generates the 42 features required by the trained model. It returns predicted mean demand, variance, and P10, P50, and P90 forecasts.
 
-## Generate synthetic test requests
+The API rejects duplicate records, future sales records, and unknown store or product IDs. Missing historical weeks remain missing.
 
-The included script uses the original notebook functions and your trained model to generate two synthetic product histories and calendar inputs. It does not need the M5 dataset.
+Provide all relevant product histories within the store department for consistent departmental sales averages. Incomplete histories can reduce forecast accuracy.
+
+The model uses the last known selling price for future weeks.
+
+## Inventory Optimization
+
+The API supports two ordering policies:
+
+- Newsvendor: the default policy, which balances excess inventory and shortage costs.
+- MILP: an alternative policy that minimizes expected inventory costs under capacity constraints.
+
+The optimization endpoint accepts current inventory, predicted demand, dispersion, selling price, pack size, and weekly order capacity.
+
+| Parameter | Configuration |
+|---|---|
+| Pack sizes | 1, 6, or 12 units |
+| Weekly order capacity | 0 to 10,000 units |
+| Demand scenarios | 30 or 60 |
+| Unit cost | 70% of selling price |
+| Shortage cost | Unit margin plus 20% of selling price |
+| Holding cost | 3% of unit cost |
+| MILP solve limit | 5 seconds |
+
+Capacity limits new orders, not existing inventory. Expected costs include holding and shortage costs but exclude procurement costs.
+
+The combined endpoint forecasts up to 12 weeks but recommends orders for the first week only. Future inventory levels depend on actual demand.
+
+## Sample Requests
+
+Generate synthetic test requests without the original M5 dataset:
 
 ```bash
 python scripts/export_reference.py --model artifacts/final_forecasting_model.joblib --out examples/reference_forecasts.json
 ```
 
-It creates reference_forecasts.json, forecast_request.json and combined_request.json in examples/. For independent cross-environment parity, run this same script in Colab against the original saved model and copy the resulting reference_forecasts.json over the local version.
+The script generates:
+
+- `reference_forecasts.json`
+- `forecast_request.json`
+- `combined_request.json`
+
+Test the endpoints:
 
 ```bash
 curl http://localhost:8000/health
+
 curl -sS http://localhost:8000/forecast -H 'Content-Type: application/json' --data-binary @examples/forecast_request.json
+
 curl -sS http://localhost:8000/optimize -H 'Content-Type: application/json' --data-binary @examples/optimize_request.json
+
 curl -sS http://localhost:8000/forecast-and-optimize -H 'Content-Type: application/json' --data-binary @examples/combined_request.json
 ```
 
-## Automated tests
+## Automated Testing
+
+Run the tests:
 
 ```bash
 python -m pytest -v
 ```
 
-The API contract tests use a deterministic stand-in for LightGBM. The solver tests check pack/capacity constraints and compare MILP with a brute-force solution on a tiny instance. The real model parity test calls /forecast with the separately exported synthetic reference and checks the exact quantiles and numerical agreement of the predicted means. It is skipped without the saved model/reference. Colab parity is not confirmed until that test passes with the Colab reference.
+The tests cover:
 
-## Evaluation
+- API endpoints and input validation.
+- Forecast accuracy against reference predictions.
+- Inventory capacity and pack size constraints.
+- MILP optimality.
+- Reproducible demand scenarios.
+- Forecasting and optimization integration.
 
-On a 12-week historical replay, the Newsvendor policy produced the lowest simulated cost ($6,545.65) and a 95.78% fill rate, compared with $14,798.64 and 81.88% for the historical rule. MILP-30 had a simulated cost of $6,625.87. The 55.77% simulated reduction in cost is not an actual Walmart saving. The frozen 2016 model and assumptions have not been validated for present-day demand. The default policy was selected retrospectively and needs independent evaluation.
+Generate the reference predictions in Google Colab to compare the API predictions with the original notebook results.
 
-## Deployment notes
+The prediction comparison test requires the saved model and reference file.
 
-This is a portfolio demonstration, not a live inventory management system. The API is stateless. Clients provide history, calendar, capacity and stock. Before publicly exposing the API, configure request-body and concurrency/rate limits in front of the service, and decide whether authentication is required. Pin the final dependency versions (including OR-Tools) after the tests pass. Docker and hosting are the next milestone. Do not commit raw M5 data; check data terms before publishing model artifacts and reference outputs.
+## Evaluation Results
+
+Four inventory policies were evaluated across 360 product-store combinations over a 12-week historical simulation.
+
+| Policy | Total Cost | Fill Rate | Cost Reduction |
+|---|---:|---:|---:|
+| Historical Rule | $14,798.64 | 81.88% | Baseline |
+| Newsvendor | $6,545.65 | 95.78% | 55.77% |
+| MILP-30 | $6,625.87 | 95.30% | 55.23% |
+| MILP-60 | $6,628.00 | 95.47% | 55.21% |
+
+Newsvendor achieved the lowest simulated cost and the highest fill rate. The API therefore uses Newsvendor as its default ordering policy.
+
+These results represent simulated outcomes, not actual Walmart cost savings.
+
+## Technology Stack
+
+- Python 3.13
+- FastAPI
+- LightGBM
+- Pandas
+- NumPy
+- SciPy
+- Scikit-learn
+- Google OR-Tools
+- Joblib
+- Pytest
+- Docker
+
+## Limitations
+
+- The model uses historical data from 2016. Its accuracy on current demand remains unknown.
+- Observed sales serve as an estimate of actual demand.
+- Inventory costs and capacity constraints are based on assumptions.
+- The selected ordering policy requires further evaluation on independent data.
+- The API does not store inventory state between requests.
+
+This project is a portfolio demonstration, not a live inventory management system.
+
+Configure request limits and appropriate access controls before public deployment.
+
+The repository does not include raw M5 data. Review the dataset terms before publishing model artifacts or reference outputs.

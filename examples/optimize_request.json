@@ -1,0 +1,25 @@
+{
+  "store_id": "CA_1",
+  "week_start": "2016-02-27",
+  "weekly_capacity": 48,
+  "policy": "newsvendor",
+  "n_scenarios": 30,
+  "products": [
+    {
+      "item_id": "DEMO_001",
+      "pack_size": 6,
+      "starting_stock": 3,
+      "predicted_mean": 18,
+      "alpha": 0.3110629044440755,
+      "sell_price": 3.50
+    },
+    {
+      "item_id": "DEMO_002",
+      "pack_size": 12,
+      "starting_stock": 0,
+      "predicted_mean": 24,
+      "alpha": 0.3110629044440755,
+      "sell_price": 5.20
+    }
+  ]
+}

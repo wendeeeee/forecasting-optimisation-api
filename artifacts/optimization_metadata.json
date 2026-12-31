@@ -1,0 +1,28 @@
+{
+    "policies": [
+        "Newsvendor",
+        "Stochastic MILP"
+    ],
+    "forecast_cutoff": "2016-02-27",
+    "forecast_horizon": 12,
+    "stores": 3,
+    "products_per_store": 120,
+    "store_week_problems": 36,
+    "initial_scenario_count": 30,
+    "maximum_scenario_count": 60,
+    "solver_time_limit_ms": 5000,
+    "random_seed": 42,
+    "unit_cost_ratio": 0.7,
+    "shortage_penalty_ratio": 0.2,
+    "holding_cost_ratio": 0.03,
+    "pack_sizes": [
+        1,
+        6,
+        12
+    ],
+    "starting_inventory_assumption": "Zero for independent store-week comparisons",
+    "order_timing": "Orders received before forecast-week demand",
+    "demand_scenario_assumption": "Independent marginal demand samples",
+    "objective": "Minimise expected holding and shortage costs",
+    "ortools_version": "9.15.6755"
+}

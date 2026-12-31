@@ -1,0 +1,30 @@
+{
+    "simulation_start": "2016-02-27",
+    "simulation_end": "2016-05-14",
+    "forecast_weeks": 12,
+    "number_of_stores": 3,
+    "products_per_store": 120,
+    "policies": [
+        "Historical Rule",
+        "Newsvendor",
+        "MILP-30",
+        "MILP-60"
+    ],
+    "initial_stock_per_product": 0,
+    "historical_rule": "Fixed last-12-training-week mean order-up-to target",
+    "demand_source": "Historical test sales as a proxy for demand",
+    "inventory_policy": "Lost sales, no backordering",
+    "inventory_carry_forward": true,
+    "order_timing": "Replenishment received before target-week demand",
+    "milp_scenario_counts": [
+        30,
+        60
+    ],
+    "milp_time_limit_ms": 5000,
+    "holding_cost_basis": "End-of-week leftover inventory",
+    "shortage_cost_basis": "Unfulfilled observed demand",
+    "provisional_preferred_policy": "Newsvendor",
+    "preferred_policy_cost": 6545.650939999995,
+    "preferred_policy_fill_rate": 95.77756487925836,
+    "selection_scope": "Retrospective comparison on the 12-week test replay"
+}

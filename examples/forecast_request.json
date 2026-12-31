@@ -1,0 +1,801 @@
+{
+  "store_id": "CA_1",
+  "forecast_origin": "2016-02-27",
+  "horizon": 12,
+  "products": [
+    {
+      "item_id": "FOODS_3_006",
+      "pack_size": 1,
+      "history": [
+        {
+          "week_start": "2015-01-03",
+          "weekly_sales": 2,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-10",
+          "weekly_sales": 3,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-17",
+          "weekly_sales": 4,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-24",
+          "weekly_sales": 5,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-31",
+          "weekly_sales": 6,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-07",
+          "weekly_sales": 7,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-14",
+          "weekly_sales": 8,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-21",
+          "weekly_sales": 9,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-28",
+          "weekly_sales": 10,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-07",
+          "weekly_sales": 2,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-14",
+          "weekly_sales": 3,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-21",
+          "weekly_sales": 4,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-28",
+          "weekly_sales": 5,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-04",
+          "weekly_sales": 6,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-11",
+          "weekly_sales": 7,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-18",
+          "weekly_sales": 8,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-25",
+          "weekly_sales": 9,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-02",
+          "weekly_sales": 10,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-09",
+          "weekly_sales": 2,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-16",
+          "weekly_sales": 3,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-23",
+          "weekly_sales": 4,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-30",
+          "weekly_sales": 5,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-06",
+          "weekly_sales": 6,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-13",
+          "weekly_sales": 7,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-20",
+          "weekly_sales": 8,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-27",
+          "weekly_sales": 9,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-04",
+          "weekly_sales": 10,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-11",
+          "weekly_sales": 2,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-18",
+          "weekly_sales": 3,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-25",
+          "weekly_sales": 4,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-01",
+          "weekly_sales": 5,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-08",
+          "weekly_sales": 6,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-15",
+          "weekly_sales": 7,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-22",
+          "weekly_sales": 8,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-29",
+          "weekly_sales": 9,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-05",
+          "weekly_sales": 10,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-12",
+          "weekly_sales": 2,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-19",
+          "weekly_sales": 3,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-26",
+          "weekly_sales": 4,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-03",
+          "weekly_sales": 5,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-10",
+          "weekly_sales": 6,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-17",
+          "weekly_sales": 7,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-24",
+          "weekly_sales": 8,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-31",
+          "weekly_sales": 9,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-11-07",
+          "weekly_sales": 10,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-11-14",
+          "weekly_sales": 0,
+          "sell_price": 2.5,
+          "suspected_stockout": true
+        },
+        {
+          "week_start": "2015-11-21",
+          "weekly_sales": 3,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-11-28",
+          "weekly_sales": 4,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-05",
+          "weekly_sales": 5,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-12",
+          "weekly_sales": 6,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-19",
+          "weekly_sales": 7,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-26",
+          "weekly_sales": 8,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-02",
+          "weekly_sales": 9,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-09",
+          "weekly_sales": 10,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-16",
+          "weekly_sales": 2,
+          "sell_price": 2.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-23",
+          "weekly_sales": 3,
+          "sell_price": 2.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-30",
+          "weekly_sales": 4,
+          "sell_price": 2.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-02-06",
+          "weekly_sales": 5,
+          "sell_price": 2.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-02-13",
+          "weekly_sales": 6,
+          "sell_price": 2.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-02-20",
+          "weekly_sales": 7,
+          "sell_price": 2.6,
+          "suspected_stockout": false
+        }
+      ]
+    },
+    {
+      "item_id": "FOODS_3_031",
+      "pack_size": 6,
+      "history": [
+        {
+          "week_start": "2015-01-03",
+          "weekly_sales": 3,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-10",
+          "weekly_sales": 4,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-17",
+          "weekly_sales": 5,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-24",
+          "weekly_sales": 6,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-01-31",
+          "weekly_sales": 7,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-07",
+          "weekly_sales": 8,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-14",
+          "weekly_sales": 9,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-21",
+          "weekly_sales": 10,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-02-28",
+          "weekly_sales": 11,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-07",
+          "weekly_sales": 3,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-14",
+          "weekly_sales": 4,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-21",
+          "weekly_sales": 5,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-03-28",
+          "weekly_sales": 6,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-04",
+          "weekly_sales": 7,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-11",
+          "weekly_sales": 8,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-18",
+          "weekly_sales": 9,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-04-25",
+          "weekly_sales": 10,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-02",
+          "weekly_sales": 11,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-09",
+          "weekly_sales": 3,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-16",
+          "weekly_sales": 4,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-23",
+          "weekly_sales": 5,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-05-30",
+          "weekly_sales": 6,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-06",
+          "weekly_sales": 7,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-13",
+          "weekly_sales": 8,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-20",
+          "weekly_sales": 9,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-06-27",
+          "weekly_sales": 10,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-04",
+          "weekly_sales": 11,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-11",
+          "weekly_sales": 3,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-18",
+          "weekly_sales": 4,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-07-25",
+          "weekly_sales": 5,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-01",
+          "weekly_sales": 6,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-08",
+          "weekly_sales": 7,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-15",
+          "weekly_sales": 8,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-22",
+          "weekly_sales": 9,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-08-29",
+          "weekly_sales": 10,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-05",
+          "weekly_sales": 11,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-12",
+          "weekly_sales": 3,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-19",
+          "weekly_sales": 4,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-09-26",
+          "weekly_sales": 5,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-03",
+          "weekly_sales": 6,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-10",
+          "weekly_sales": 7,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-17",
+          "weekly_sales": 8,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-24",
+          "weekly_sales": 9,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-10-31",
+          "weekly_sales": 10,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-11-07",
+          "weekly_sales": 11,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-11-14",
+          "weekly_sales": 0,
+          "sell_price": 3.5,
+          "suspected_stockout": true
+        },
+        {
+          "week_start": "2015-11-21",
+          "weekly_sales": 4,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-11-28",
+          "weekly_sales": 5,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-05",
+          "weekly_sales": 6,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-12",
+          "weekly_sales": 7,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-19",
+          "weekly_sales": 8,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2015-12-26",
+          "weekly_sales": 9,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-02",
+          "weekly_sales": 10,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-09",
+          "weekly_sales": 11,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-16",
+          "weekly_sales": 3,
+          "sell_price": 3.5,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-23",
+          "weekly_sales": 4,
+          "sell_price": 3.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-01-30",
+          "weekly_sales": 5,
+          "sell_price": 3.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-02-06",
+          "weekly_sales": 6,
+          "sell_price": 3.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-02-13",
+          "weekly_sales": 7,
+          "sell_price": 3.6,
+          "suspected_stockout": false
+        },
+        {
+          "week_start": "2016-02-20",
+          "weekly_sales": 8,
+          "sell_price": 3.6,
+          "suspected_stockout": false
+        }
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "week_start": "2016-02-27",
+      "event_days": 0,
+      "snap_days": 0
+    },
+    {
+      "week_start": "2016-03-05",
+      "event_days": 1,
+      "snap_days": 1
+    },
+    {
+      "week_start": "2016-03-12",
+      "event_days": 0,
+      "snap_days": 2
+    },
+    {
+      "week_start": "2016-03-19",
+      "event_days": 1,
+      "snap_days": 3
+    },
+    {
+      "week_start": "2016-03-26",
+      "event_days": 0,
+      "snap_days": 0
+    },
+    {
+      "week_start": "2016-04-02",
+      "event_days": 1,
+      "snap_days": 1
+    },
+    {
+      "week_start": "2016-04-09",
+      "event_days": 0,
+      "snap_days": 2
+    },
+    {
+      "week_start": "2016-04-16",
+      "event_days": 1,
+      "snap_days": 3
+    },
+    {
+      "week_start": "2016-04-23",
+      "event_days": 0,
+      "snap_days": 0
+    },
+    {
+      "week_start": "2016-04-30",
+      "event_days": 1,
+      "snap_days": 1
+    },
+    {
+      "week_start": "2016-05-07",
+      "event_days": 0,
+      "snap_days": 2
+    },
+    {
+      "week_start": "2016-05-14",
+      "event_days": 1,
+      "snap_days": 3
+    }
+  ]
+}
